@@ -1,12 +1,4 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ActivityIndicator,
-  Alert,
-} from "react-native";
 import api, { errorMessage } from "../api";
 import { useAuth } from "../AuthContext";
 import {

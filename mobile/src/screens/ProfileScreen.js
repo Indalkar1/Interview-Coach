@@ -6,8 +6,6 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   Alert,
-  View,
-  Text,
   TextInput,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
@@ -20,7 +18,7 @@ import { useAuth } from "../AuthContext";
 export default function ProfileScreen() {
   const [resume, setResume] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [uploading, setUploading] = useState(false);
+  const [uploading, setUploading] = useState(false);7
   const { logout } = useAuth();
   const [showDelete, setShowDelete] = useState(false);
   const [password, setPassword] = useState("");

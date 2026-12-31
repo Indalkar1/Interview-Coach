@@ -1,9 +1,10 @@
 import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 
-export const API_URL = "192.168.1.5:5000"; // <-- YOUR IP
+export const API_URL =
+  process.env.EXPO_PUBLIC_API_URL || "http://192.168.1.4:5000";
 
-const api = axios.create({ baseURL: API_URL, timeout: 60000 });
+const api = axios.create({ baseURL: API_URL, timeout: 90000 });
 
 api.interceptors.request.use(async (config) => {
   const token = await SecureStore.getItemAsync("token");

@@ -17,7 +17,13 @@ const upload = multer({
   storage: multer.memoryStorage(), // keep audio in memory, nothing is written to disk
   limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB is plenty for 3 minutes
 });
-const openai = new OpenAI(); // reads OPENAI_API_KEY
+
+let sttClient;
+const getSTT = () =>
+  (sttClient ??= new OpenAI({
+    apiKey: process.env.GROQ_API_KEY,
+    baseURL: "https://api.groq.com/openai/v1",
+  }));
 
 const MAX_QUESTIONS = 5;
 
@@ -58,14 +64,13 @@ router.post(
     const file = await toFile(req.file.buffer, "answer.m4a", {
       type: "audio/m4a",
     });
-    const result = await openai.audio.transcriptions.create({
+    const result = await getSTT().audio.transcriptions.create({
       file,
-      model: "whisper-1",
+      model: "whisper-large-v3-turbo",
       language: "en",
       prompt:
         "Technical interview answer about software development: React, Redux, Node.js, API, MongoDB, useMemo.",
     });
-
     res.json({ text: result.text });
   },
 );
